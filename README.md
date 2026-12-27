@@ -1,36 +1,43 @@
-# Disease Prediction System 🏥
+# Disease Prediction Pipeline
 
-## Project Overview
-This project is a healthcare machine learning pipeline designed to predict the likelihood of disease in patients based on medical history and demographic data. 
+A scikit-learn classification exercise comparing a Decision Tree and an RBF-kernel SVM on the included patient dataset. The pipeline uses separate numeric and categorical preprocessing, stratified splitting, and recall alongside other classification metrics.
 
-**Key Objective:** To assist healthcare professionals in early diagnosis by building a model that prioritizes **Recall (Sensitivity)** to minimize the risk of missing positive disease cases (False Negatives).
+This is a learning project using a small tabular dataset. It is **not a medical device** and must not be used to diagnose, triage, or make care decisions.
 
-## 🚀 Key Features
-* **End-to-End Pipeline:** From data preprocessing (handling missing values, encoding) to model evaluation.
-* **Imbalance Handling:** Utilized Stratified Splitting and `class_weight='balanced'` to manage the 35% vs 65% class imbalance.
-* **Comparative Analysis:** Evaluated **Decision Tree** vs. **Support Vector Machine (SVM)**.
-* **Business-Centric Evaluation:** Prioritized Recall over Accuracy to align with healthcare safety standards.
+## Workflow
 
-## 🛠️ Tech Stack
-* **Language:** Python
-* **Libraries:** Scikit-learn, Pandas, NumPy
-* **Models:** Decision Tree Classifier, C-Support Vector Classification (SVC)
+1. Load `patient_data.csv`.
+2. Split the features and target with a stratified 70/30 split.
+3. Fit median imputation and scaling for numeric columns, and most-frequent imputation plus one-hot encoding for categorical columns, using the training split.
+4. Train a depth-limited Decision Tree and a class-weighted RBF SVM.
+5. Print accuracy, precision, recall, F1, and confusion matrices for the held-out split.
 
-## 📊 Results
-| Model | Accuracy | Recall (Sensitivity) | Precision | F1-Score |
-| :--- | :--- | :--- | :--- | :--- |
-| **SVM (Recommended)** | **81.3%** | **90.5%** | 67.4% | 0.77 |
+The current README previously reported the following results from one fixed split. They have not been independently rerun in this review:
+
+| Model | Accuracy | Recall | Precision | F1 |
+|---|---:|---:|---:|---:|
+| SVM | 81.3% | 90.5% | 67.4% | 0.77 |
 | Decision Tree | 71.7% | 74.3% | 57.4% | 0.65 |
 
-**Conclusion:** The **SVM model** was selected for deployment because it achieved a **90.5% Recall rate**, significantly reducing the chance of undiagnosed cases compared to the Decision Tree.
+These values are a single-split demonstration, not evidence of clinical performance. The repository should document the dataset source and license, and use repeated or external evaluation before making broader performance claims.
 
-## 💻 How to Run
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/YOUR_USERNAME/disease-prediction-system.git](https://github.com/YOUR_USERNAME/disease-prediction-system.git)
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-3. Run the pipeline:
-   ```bash
-   python MAIN.py
+## Run locally
+
+```bash
+git clone https://github.com/wide-shunks-67/disease-prediction-pipeline.git
+cd disease-prediction-pipeline
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# macOS/Linux:
+# source .venv/bin/activate
+pip install -r requirements.txt
+python MAIN.py
+```
+
+The script expects `patient_data.csv` in the repository root. It prints the metrics and confusion matrices to the terminal.
+
+## Stack
+
+Python · pandas · NumPy · scikit-learn
+
